@@ -1,0 +1,85 @@
+<!-- 1760961627950 -->
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="./patch/_cloner-v3-8.js?/gamedistribution=dressupgames/pocket-anime-maker/"></script>
+<script src="./patch/gamedistribution/_cloner.js"></script>
+
+<meta charset="UTF-8">
+	
+<title>Pocket Anime Maker</title>
+	
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+	
+<link rel="manifest" href="appmanifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+	
+<link rel="apple-touch-icon" sizes="128x128" href="icons/icon-128.png">
+<link rel="apple-touch-icon" sizes="256x256" href="icons/icon-256.png">
+<link rel="icon" type="image/png" href="icons/icon-256.png">
+	
+<link rel="stylesheet" href="style.css">
+	
+
+<script type="text/javascript">
+        window["GD_OPTIONS"] = {
+            "gameId": "09901dd955d049d0a56b0ef99d1a0301",
+            "onEvent": function (event) {
+                switch (event.name) {
+                    case "SDK_GAME_START":
+                        // advertisement done, resume game logic and unmute audio
+                        try{
+                            SoundApp.autoMute(false);
+                        } catch(err){};
+                        try{
+                            SoundApp.getInstance().autoMute(false);
+                        } catch(err){};
+                        break;
+                    case "SDK_GAME_PAUSE":
+                        // pause game logic / mute audio
+                        try{
+                            SoundApp.autoMute(true);
+                        } catch(err){};
+                        try{
+                            SoundApp.getInstance().autoMute(true);
+                        } catch(err){};
+                        break;
+                }
+            },
+        };
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = './patch/gamedistribution/main.min.js?https://html5.api.gamedistribution.com/main.min.js';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'gamedistribution-jssdk'));
+        function gameStart() {
+            
+            window.addEventListener("mouseup",function(){
+                
+                try {
+                    gdsdk.showBanner();
+                }catch(err){
+                    
+                }
+            })
+        }
+        window.addEventListener("load",gameStart);
+    </script>
+</head>
+	
+<body id="mygame" style="position:absolute;height:100%;width:100%;top:0;left:0;">
+	
+<div id="fb-root"></div>
+<script src="box2d.asm.js"></script>
+<script src="opus.js"></script>
+<script src="c2runtime.js"></script>
+<script src="start.js"></script>
+<script src="register-sw.js"></script>
+	
+<script src="https://www.dressupwho.com/chia.js"></script>
+	
+</body>
+</html>
